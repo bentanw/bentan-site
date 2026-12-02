@@ -1,4 +1,4 @@
-/* The love letter at /events/ask-sylvia-to-be-girlfriend. Colours are the --color-letter-* tokens in theme.css. */
+/* The love letter at /sylvia/girlfriend. Colours are the --color-letter-* tokens in theme.css. */
 
 .page {
   position: fixed;
@@ -281,6 +281,21 @@
   content: "";
   rotate: -3deg;
   translate: -50% 0;
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 0.8em;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.dateNote {
+  color: var(--color-letter-rose-deep);
+  font-size: 0.82em;
+  text-wrap: balance;
 }
 
 .greeting {

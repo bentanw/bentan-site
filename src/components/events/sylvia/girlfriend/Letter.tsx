@@ -207,6 +207,12 @@ export function Letter({ letter }: { letter: EventLetter }) {
       ) : (
         <main className={styles.letterWrap}>
           <article ref={paperRef} className={styles.paper} aria-labelledby="letter-greeting">
+            {(letter.date || letter.dateNote) && (
+              <p className={styles.date}>
+                {letter.date && <span>{letter.date}</span>}
+                {letter.dateNote && <span className={styles.dateNote}>{letter.dateNote}</span>}
+              </p>
+            )}
             <h1 id="letter-greeting" ref={greetingRef} tabIndex={-1} className={styles.greeting}>
               {letter.greeting}
             </h1>

@@ -36,7 +36,9 @@ npm run dev -- -p 3123 /** use a different port */
 
 ### Event letters
 
-`/events/ask-sylvia-to-be-girlfriend` is a hand-written letter that opens from an envelope, with a question at the end. Its words and photos live in `public/assets/events/ask-sylvia-to-be-girlfriend/letter.json`; photo `file` names are resolved inside that folder, and `after` is the 0-based paragraph a photo follows. Optional `aspect` and `position` crop a photo (CSS `aspect-ratio` and `object-position`). The page is excluded from search engines.
+`/sylvia/girlfriend` is a hand-written letter that opens from an envelope, with a question at the end. Its words and photos live in `public/assets/events/sylvia/girlfriend/letter.json`; photo `file` names are resolved inside that folder, and `after` is the 0-based paragraph a photo follows. Optional `date` and `dateNote` are written at the top of the letter. Optional `aspect` and `position` crop a photo (CSS `aspect-ratio` and `object-position`). The page is excluded from search engines. Its old address, `/events/ask-sylvia-to-be-girlfriend`, redirects here through `vercel.json`; `next.config.ts` applies the same rules in `next dev`.
+
+`/sylvia/instruction-pamphlet` is a folded leaflet of likes and dislikes, one person per side. Its words live in `public/assets/events/sylvia/instruction-pamphlet/pamphlet.json`: a `title` and a list of `sides`, each with a `name`, `likes`, and `dislikes`. A like or dislike is a string, or `{ "text", "photo": { "file", "alt" } }` to tape a photo under it; `file` is relative to that folder. An empty list is left out. This page is also excluded from search engines.
 
 ### Projects
 

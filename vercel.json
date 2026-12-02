@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/events/ask-sylvia-to-be-girlfriend{/}?",
+      "destination": "/sylvia/girlfriend",
+      "permanent": true
+    }
+  ]
+}

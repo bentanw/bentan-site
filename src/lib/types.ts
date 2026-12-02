@@ -73,10 +73,13 @@ export type LetterPhoto = {
   position?: string;
 };
 
-/** A hand-written letter page under /events/<slug>, from public/assets/events/<slug>/letter.json. */
+/** A hand-written letter page at /<slug>, from public/assets/events/<slug>/letter.json. */
 export type EventLetter = {
   title: string;
   envelope: string;
+  /** Written at the top of the letter, with an optional note under it. */
+  date: string;
+  dateNote: string;
   greeting: string;
   paragraphs: string[];
   closing: string;
@@ -88,3 +91,11 @@ export type EventLetter = {
   noReplies: string[];
   proposal?: LetterPhoto & { date: string; caption: string };
 };
+
+/** One line of the pamphlet, optionally with a snapshot pinned under it. */
+export type PamphletItem = { text: string; photo?: LetterPhoto };
+
+export type PamphletSide = { name: string; likes: PamphletItem[]; dislikes: PamphletItem[] };
+
+/** A likes-and-dislikes leaflet at /<slug>, from public/assets/events/<slug>/pamphlet.json. */
+export type Pamphlet = { title: string; sides: PamphletSide[] };

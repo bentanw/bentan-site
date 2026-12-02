@@ -5,7 +5,17 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { plain } from "./latex.ts";
 import { parseResume } from "./resume.ts";
-import type { About, EventLetter, Job, LetterPhoto, Project, Resume, SiteData } from "./types.ts";
+import type {
+  About,
+  EventLetter,
+  Job,
+  LetterPhoto,
+  Pamphlet,
+  PamphletItem,
+  Project,
+  Resume,
+  SiteData,
+} from "./types.ts";
 
 const ROOT = process.cwd();
 export const PUBLIC_ASSETS_DIR = path.join(ROOT, "public", "assets");
@@ -74,7 +84,24 @@ export function loadAbout(): About | undefined {
 type RawPhoto = { file?: string; alt?: string; aspect?: string; position?: string };
 
 /**
- * The letter for /events/<slug>, from public/assets/events/<slug>/letter.json. Photo file names are resolved
+ * A photo for the page whose files live in `dir`. `file` is relative to that folder and may reach into a sibling
+ * event folder (e.g. "../girlfriend/photo.jpeg"), but never outside public/assets/events/. Undefined if missing.
+ */
+function eventPhoto(dir: string, p: RawPhoto | undefined): LetterPhoto | undefined {
+  if (!p?.file) return undefined;
+  const file = path.resolve(dir, p.file);
+  const rel = path.relative(EVENTS_DIR, file);
+  if (rel.startsWith("..") || path.isAbsolute(rel) || !existsSync(file)) return undefined;
+  return {
+    src: `/assets/events/${rel.split(path.sep).map(encodeURIComponent).join("/")}`,
+    alt: p.alt ?? "",
+    aspect: p.aspect,
+    position: p.position,
+  };
+}
+
+/**
+ * The letter for /<slug>, from public/assets/events/<slug>/letter.json. Photo file names are resolved
  * inside that folder; photos whose file is missing are dropped. Undefined if the letter is missing or empty.
  */
 export function loadEventLetter(slug: string): EventLetter | undefined {
@@ -88,22 +115,14 @@ export function loadEventLetter(slug: string): EventLetter | undefined {
   const paragraphs = (raw.paragraphs ?? []).filter((p) => typeof p === "string" && p.trim());
   if (!paragraphs.length) return undefined;
 
-  const photo = (p: RawPhoto | undefined): LetterPhoto | undefined => {
-    const file = p?.file && path.basename(p.file);
-    return file && existsSync(path.join(dir, file))
-      ? {
-          src: `/assets/events/${slug}/${encodeURIComponent(file)}`,
-          alt: p.alt ?? "",
-          aspect: p.aspect,
-          position: p.position,
-        }
-      : undefined;
-  };
+  const photo = (p: RawPhoto | undefined) => eventPhoto(dir, p);
   const proposal = photo(raw.proposal);
 
   return {
     title: raw.title ?? "A letter",
     envelope: raw.envelope ?? "",
+    date: raw.date ?? "",
+    dateNote: raw.dateNote ?? "",
     greeting: raw.greeting ?? "",
     paragraphs,
     closing: raw.closing ?? "",
@@ -116,6 +135,32 @@ export function loadEventLetter(slug: string): EventLetter | undefined {
     noReplies: raw.noReplies?.length ? raw.noReplies : ["No"],
     proposal: proposal && { ...proposal, date: raw.proposal?.date ?? "", caption: raw.proposal?.caption ?? "" },
   };
+}
+
+type RawPamphletItem = string | { text?: string; photo?: RawPhoto };
+
+/**
+ * The leaflet for /<slug>, from public/assets/events/<slug>/pamphlet.json. Each like or dislike is a string, or
+ * `{ text, photo }` to pin a snapshot under it (resolved like a letter's photos). Undefined if missing or empty.
+ */
+export function loadPamphlet(slug: string): Pamphlet | undefined {
+  const dir = path.join(EVENTS_DIR, slug);
+  const raw = readJson<{
+    title?: string;
+    sides?: { name?: string; likes?: RawPamphletItem[]; dislikes?: RawPamphletItem[] }[];
+  }>(path.join(dir, "pamphlet.json"), {});
+
+  const items = (list: RawPamphletItem[] = []): PamphletItem[] =>
+    list.flatMap((item) => {
+      const text = (typeof item === "string" ? item : item?.text)?.trim();
+      if (!text) return [];
+      const photo = typeof item === "string" ? undefined : eventPhoto(dir, item.photo);
+      return [photo ? { text, photo } : { text }];
+    });
+  const sides = (raw.sides ?? []).flatMap((s) =>
+    s?.name ? [{ name: s.name, likes: items(s.likes), dislikes: items(s.dislikes) }] : [],
+  );
+  return sides.length ? { title: raw.title ?? "Instruction pamphlet", sides } : undefined;
 }
 
 /** An http(s) URL as is, or a file name inside public/assets/ as its public path (if the file exists). */

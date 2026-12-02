@@ -1,0 +1,186 @@
+/* The folded leaflet at /sylvia/instruction-pamphlet. Colours are the --color-letter-* tokens in theme.css. */
+
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  gap: clamp(16px, 3vw, 28px);
+  padding: clamp(24px, 4vw, 48px) clamp(14px, 4vw, 32px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  color: var(--color-letter-ink);
+  background:
+    radial-gradient(circle at 15% 8%, var(--color-letter-peach), transparent 55%),
+    radial-gradient(circle at 90% 95%, #f8cdd8, transparent 50%), var(--color-letter-blush);
+  font-family: var(--font-hand), "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", cursive;
+}
+
+.title {
+  flex-shrink: 0;
+  font-size: clamp(38px, 8vw, 54px);
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.sheet {
+  display: grid;
+  flex-shrink: 0;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 900px;
+  perspective: 1800px;
+  filter: drop-shadow(0 20px 34px rgba(150, 70, 90, 0.2));
+  animation: rise 700ms ease both;
+}
+
+.side {
+  --accent: var(--color-letter-rose-deep);
+
+  min-width: 0;
+  padding: clamp(24px, 5vw, 48px);
+  background: linear-gradient(to left, rgba(120, 80, 70, 0.13), transparent 14%), var(--color-letter-paper);
+  border-radius: 6px 0 0 6px;
+  transform: rotateY(3deg);
+  transform-origin: right;
+}
+
+/* The second half, hinged on the fold. */
+.side + .side {
+  --accent: var(--color-letter-blue);
+
+  background: linear-gradient(to right, rgba(120, 80, 70, 0.07), transparent 10%), var(--color-letter-paper);
+  border-radius: 0 6px 6px 0;
+  transform: rotateY(-3deg);
+  transform-origin: left;
+  animation: unfold 1000ms cubic-bezier(0.3, 0.8, 0.3, 1) 250ms backwards;
+}
+
+.name {
+  margin-bottom: 0.4em;
+  color: var(--accent);
+  font-size: clamp(40px, 7vw, 56px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.label {
+  margin-bottom: 0.3em;
+  color: var(--color-letter-ink);
+  font-size: clamp(24px, 4vw, 28px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.dislikes {
+  margin-top: 1.75rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  font-size: clamp(25px, 4.4vw, 31px);
+  line-height: 1.2;
+}
+
+.item {
+  display: flex;
+  gap: 0.45em;
+  overflow-wrap: anywhere;
+}
+
+.itemBody {
+  min-width: 0;
+}
+
+/* A photo taped under its line, like a print stuck into the leaflet. */
+.snapshot {
+  position: relative;
+  width: min(100%, 210px);
+  margin: 0.45em 0 0.5em 0.15em;
+  padding: 8px 8px 22px;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(90, 40, 55, 0.2);
+}
+
+.snapshot::before {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 70px;
+  height: 20px;
+  background: rgba(240, 160, 182, 0.6);
+  content: "";
+  rotate: -4deg;
+  translate: -50% 0;
+}
+
+.side + .side .snapshot::before {
+  background: rgba(150, 180, 220, 0.6);
+}
+
+.snapshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.mark {
+  flex-shrink: 0;
+  width: 0.68em;
+  height: 0.68em;
+  margin-top: 0.26em;
+  color: var(--accent);
+}
+
+.dislikes .mark {
+  color: var(--color-letter-muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes unfold {
+  from {
+    transform: rotateY(-88deg);
+  }
+}
+
+/* ---------- Phones: the fold runs across instead ---------- */
+
+@media (max-width: 640px) {
+  .sheet {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+
+  .side {
+    background: linear-gradient(to top, rgba(120, 80, 70, 0.12), transparent 40px), var(--color-letter-paper);
+    border-radius: 6px 6px 0 0;
+    transform: none;
+  }
+
+  .side + .side {
+    background: linear-gradient(to bottom, rgba(120, 80, 70, 0.06), transparent 30px), var(--color-letter-paper);
+    border-radius: 0 0 6px 6px;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .side + .side {
+    animation: none;
+  }
+}

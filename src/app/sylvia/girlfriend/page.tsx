@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Nanum_Pen_Script } from "next/font/google";
+import { Letter } from "@/components/events/sylvia/girlfriend/Letter";
 import { COLORS } from "@/lib/constants/colors";
+import { hand } from "@/lib/fonts";
 import { loadEventLetter } from "@/lib/site-data";
-import { Letter } from "./Letter";
 
-const SLUG = "ask-sylvia-to-be-girlfriend";
-
-// Pen-on-paper handwriting for the letter. Chinese characters fall back to a Kai brush font in letter.module.css.
-const hand = Nanum_Pen_Script({ weight: "400", subsets: ["latin"], variable: "--font-hand" });
+const SLUG = "sylvia/girlfriend";
 
 export function generateMetadata(): Metadata {
   return {
@@ -22,7 +19,7 @@ export const viewport: Viewport = {
   themeColor: COLORS.letterTheme,
 };
 
-export default function AskSylviaPage() {
+export default function SylviaGirlfriendPage() {
   const letter = loadEventLetter(SLUG);
   if (!letter) notFound();
   return (

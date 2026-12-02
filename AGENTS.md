@@ -32,7 +32,7 @@ This is Ben Tan's desktop-style personal portfolio. It has two user-selectable s
 
 ## UI architecture
 
-- `src/components/Desktop.tsx` owns global desktop state: theme, windows, focus, minimization, and ambient sound.
+- `src/components/Desktop.tsx` owns global desktop state: theme, windows, focus, and minimization.
 - `src/components/Window.tsx` owns shared window behavior. Changes must work in both shells and on narrow screens.
 - `src/components/win/` contains Windows-only shell UI.
 - `src/components/mac/` contains macOS/Liquid Glass-only shell UI.
@@ -47,12 +47,6 @@ This is Ben Tan's desktop-style personal portfolio. It has two user-selectable s
 - Respect `prefers-reduced-motion` for animated visual effects.
 - Keep text readable when blur, WebGL, or backdrop-filter is unavailable; glass effects require a usable CSS fallback.
 - Preserve keyboard activation, focus indicators, labels, and reduced-screen behavior for desktop icons, project cards, controls, and windows.
-
-## Ambient sound
-
-- Ambient rain is synthesized in `src/lib/ambience.ts`; there is no audio file to maintain.
-- Do not attempt autoplay before user interaction. Browser audio policies require an interaction to unlock sound.
-- Preserve the visible on/off control in both themes and the saved visitor preference.
 
 ## Resume rendering
 
@@ -69,7 +63,14 @@ npx tsc --noEmit
 npm run build
 ```
 
-Also manually verify both themes when a change touches the desktop, windows, app content, theme persistence, sound controls, or responsive behavior. The app uses `output: "export"`; do not introduce features that require a runtime server unless the deployment model is intentionally changed.
+Then, before reporting any change as done:
+
+- Run the site with `npm run dev` and open every page the change affects in a browser. A passing build is not enough on its own.
+- Confirm each page renders and behaves as intended, with no errors in the browser console or the dev server output.
+- After moving, renaming, or deleting files or routes, also check that an already-running dev server has recovered. If it still reports the old path, stop it, delete `.next/dev` (its Turbopack cache survives a restart), and start it again.
+- State what was checked, and anything that could not be.
+
+Also manually verify both themes when a change touches the desktop, windows, app content, theme persistence, or responsive behavior. The app uses `output: "export"`; do not introduce features that require a runtime server unless the deployment model is intentionally changed.
 
 ## Formatting and commits
 

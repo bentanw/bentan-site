@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { PrintButton } from "@/components/PrintButton";
 import { ResumeDocument } from "@/components/ResumeDocument";
 import { loadResume } from "@/lib/site-data";
-import { PrintButton } from "./PrintButton";
 
 export function generateMetadata(): Metadata {
   return { title: `${loadResume().name} · Resume` };

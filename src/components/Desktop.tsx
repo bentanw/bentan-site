@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { startAmbience, stopAmbience } from "@/lib/ambience";
 import { INSETS, insetsFor, MOBILE_QUERY, WINDOW_SIZES } from "@/lib/constants/layout";
 import type { Theme } from "@/lib/theme";
 import type { SiteData } from "@/lib/types";
@@ -57,7 +56,6 @@ const LAUNCH_ITEMS: (LaunchItem & { MacIcon: IconComponent })[] = [
 ];
 
 const THEME_KEY = "theme";
-const SOUND_KEY = "ambience";
 
 const pageOf = (w: WindowState) => w.history[w.index];
 
@@ -93,44 +91,6 @@ function writePref(key: string, value: string) {
   } catch {}
 }
 
-// Ambient rain. Browsers block audio until the visitor interacts, so playback starts on the
-// first click or key press anywhere (unless they've muted it before).
-function useAmbience() {
-  const [soundOn, setSoundOn] = useState(true);
-
-  useEffect(() => {
-    const wanted = readPref(SOUND_KEY) !== "off";
-    setSoundOn(wanted);
-    if (!wanted) return;
-
-    const unlock = (e: Event) => {
-      // Let a first click on a speaker button mean "mute", not "play then mute".
-      if ((e.target as Element | null)?.closest?.("[data-sound-toggle]")) return;
-      startAmbience();
-      remove();
-    };
-    const remove = () => {
-      document.removeEventListener("pointerdown", unlock, true);
-      document.removeEventListener("keydown", unlock, true);
-    };
-    document.addEventListener("pointerdown", unlock, true);
-    document.addEventListener("keydown", unlock, true);
-    return remove;
-  }, []);
-
-  const toggle = useCallback(() => {
-    setSoundOn((on) => {
-      const next = !on;
-      writePref(SOUND_KEY, next ? "on" : "off");
-      if (next) startAmbience();
-      else stopAmbience();
-      return next;
-    });
-  }, []);
-
-  return { soundOn, toggle };
-}
-
 export function Desktop({ data }: { data: SiteData }) {
   const [theme, setTheme] = useState<Theme | null>(null);
   const [windows, setWindows] = useState<Record<string, WindowState>>({});
@@ -140,7 +100,6 @@ export function Desktop({ data }: { data: SiteData }) {
   const topZ = useRef(10);
   const lastPointer = useRef("mouse");
   const isMobile = useIsMobile();
-  const { soundOn, toggle: toggleSound } = useAmbience();
   const { resume, projects } = data;
 
   useEffect(() => {
@@ -389,8 +348,6 @@ export function Desktop({ data }: { data: SiteData }) {
           appName={frontId ? sectionOf(pageOf(windows[frontId])) : resume.name}
           theme={theme}
           onThemeToggle={toggleTheme}
-          soundOn={soundOn}
-          onSoundToggle={toggleSound}
         />
         <Dock
           items={LAUNCH_ITEMS.map(({ id, label, MacIcon }) => ({ id, label, Icon: MacIcon, running: !!windows[id] }))}
@@ -457,8 +414,6 @@ export function Desktop({ data }: { data: SiteData }) {
         onItemClick={(id) => (id === frontId ? patch(id, { minimized: true }) : windows[id] ? focus(id) : open(id))}
         startOpen={startOpen}
         onStartClick={() => setStartOpen((o) => !o)}
-        soundOn={soundOn}
-        onSoundToggle={toggleSound}
       />
     </main>
   );

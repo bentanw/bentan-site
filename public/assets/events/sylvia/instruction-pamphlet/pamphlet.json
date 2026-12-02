@@ -1,0 +1,35 @@
+{
+  "title": "Sylvia and Ben's Instruction pamphlet",
+  "sides": [
+    {
+      "name": "Sylvia",
+      "likes": [
+        {
+          "text": "Nobu and Ben (hopefully)",
+          "photo": {
+            "file": "9E11609E-F7ED-4897-9F5E-DE09CB9CC0B9_1_105_c.jpeg",
+            "alt": "Sylvia sitting on the floor next to Nobu, a white dog"
+          }
+        },
+        "Peonies & flowers",
+        "Korean duck soup",
+        "Studying and being an overachiever",
+        "Frozen yogurt (froyo)"
+      ],
+      "dislikes": ["Walking", "Alcohol"]
+    },
+    {
+      "name": "Ben",
+      "likes": [
+        {
+          "text": "Cuddling and kissing Sylvia",
+          "photo": {
+            "file": "IMG_0304.jpeg",
+            "alt": "Ben kissing Sylvia on the cheek at a Korean restaurant"
+          }
+        }
+      ],
+      "dislikes": ["When Chenchen ignores me 😔"]
+    }
+  ]
+}

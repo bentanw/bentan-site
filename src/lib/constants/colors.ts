@@ -5,7 +5,7 @@ export const COLORS = {
   /** Browser toolbar tint on phones; matches --color-win-desktop. */
   browserTheme: "#0b3aa8",
 
-  /** Browser toolbar tint on the love letter page; matches --color-letter-blush. */
+  /** Browser toolbar tint on the pages under /sylvia; matches --color-letter-blush. */
   letterTheme: "#fbe3e6",
 
   /** Flowing mesh-gradient wallpaper on the macOS desktop, darkest to lightest. */

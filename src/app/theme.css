@@ -65,8 +65,8 @@
   --drop-shadow-desktop-icon: 0 2px 3px rgba(0, 0, 0, 0.3);
 }
 
-/* Love letter at /events/ask-sylvia-to-be-girlfriend. `static` keeps these as CSS variables even though only
-   letter.module.css reads them (Tailwind can't see usage inside CSS modules). */
+/* Pages under /sylvia. `static` keeps these as CSS variables even though only
+   their CSS modules read them (Tailwind can't see usage inside CSS modules). */
 @theme static {
   --color-letter-blush: #fbe3e6;
   --color-letter-peach: #fdeee2;
@@ -75,6 +75,7 @@
   --color-letter-muted: #8a7f86;
   --color-letter-rose: #e4637f;
   --color-letter-rose-deep: #bf3f5d;
+  --color-letter-blue: #4a6fa5; /* Ben's side of the pamphlet */
   --color-letter-kraft: #d3b98f; /* the real envelope */
   --color-letter-kraft-dark: #b99c70;
   --color-letter-kraft-light: #dfc8a2;

@@ -11,8 +11,6 @@ type TaskbarProps = {
   onItemClick: (id: string) => void;
   startOpen: boolean;
   onStartClick: () => void;
-  soundOn: boolean;
-  onSoundToggle: () => void;
 };
 
 export function useClock() {
@@ -26,31 +24,8 @@ export function useClock() {
   return now;
 }
 
-function SpeakerGlyph({ muted }: { muted: boolean }) {
-  const line = {
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.3,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-  } as const;
-  return (
-    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true">
-      <path d="M3 7.5h2.8L10 4v12l-4.2-3.5H3a.5.5 0 0 1-.5-.5V8a.5.5 0 0 1 .5-.5z" {...line} />
-      {muted ? (
-        <path d="M13 8l4 4M17 8l-4 4" {...line} />
-      ) : (
-        <>
-          <path d="M13 7.5a3.5 3.5 0 0 1 0 5" {...line} />
-          <path d="M15.2 5.3a6.6 6.6 0 0 1 0 9.4" {...line} />
-        </>
-      )}
-    </svg>
-  );
-}
-
 /** Windows 11 taskbar: centered Start button and app buttons, system tray on the right. */
-export function Taskbar({ items, onItemClick, startOpen, onStartClick, soundOn, onSoundToggle }: TaskbarProps) {
+export function Taskbar({ items, onItemClick, startOpen, onStartClick }: TaskbarProps) {
   const now = useClock();
   return (
     // Three columns keep the app buttons centred while the tray stays on the right, even on phones.
@@ -88,16 +63,6 @@ export function Taskbar({ items, onItemClick, startOpen, onStartClick, soundOn, 
       </div>
 
       <div className="flex items-center justify-self-end text-xs sm:gap-0.5">
-        <button
-          type="button"
-          data-sound-toggle
-          onClick={onSoundToggle}
-          aria-label={soundOn ? "Mute ambient rain" : "Play ambient rain"}
-          title={soundOn ? "Ambient rain: on (click to mute)" : "Ambient rain: off (click to play)"}
-          className="win-tray-btn"
-        >
-          <SpeakerGlyph muted={!soundOn} />
-        </button>
         {now && (
           <time
             dateTime={now.toISOString()}

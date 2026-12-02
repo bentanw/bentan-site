@@ -10,37 +10,7 @@ type MenuBarProps = {
   appName: string;
   theme: Theme;
   onThemeToggle: () => void;
-  soundOn: boolean;
-  onSoundToggle: () => void;
 };
-
-function SpeakerGlyph({ muted }: { muted: boolean }) {
-  return (
-    <svg viewBox="0 0 20 16" className="h-3.75 w-4.5" aria-hidden="true" fill="currentColor">
-      <path d="M2.5 5.5h2.6L9 2.2c.5-.4 1.2-.1 1.2.6v10.4c0 .7-.7 1-1.2.6L5.1 10.5H2.5A1 1 0 0 1 1.5 9.5v-3a1 1 0 0 1 1-1z" />
-      {muted ? (
-        <path d="M13 5.5l5 5M18 5.5l-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-      ) : (
-        <>
-          <path
-            d="M12.6 5.4a3.6 3.6 0 0 1 0 5.2"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="M14.9 3.3a6.6 6.6 0 0 1 0 9.4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </>
-      )}
-    </svg>
-  );
-}
 
 function GearGlyph() {
   return (
@@ -108,7 +78,7 @@ function Settings({ theme, onThemeToggle }: { theme: Theme; onThemeToggle: () =>
 }
 
 /** macOS Tahoe's fully transparent menu bar, with a faint scrim so white text stays legible. */
-export function MenuBar({ appName, theme, onThemeToggle, soundOn, onSoundToggle }: MenuBarProps) {
+export function MenuBar({ appName, theme, onThemeToggle }: MenuBarProps) {
   const now = useClock();
   return (
     <div
@@ -119,16 +89,6 @@ export function MenuBar({ appName, theme, onThemeToggle, soundOn, onSoundToggle 
       <span className="px-1.5 font-bold">{appName}</span>
 
       <div className="ml-auto flex items-center gap-1">
-        <button
-          type="button"
-          data-sound-toggle
-          onClick={onSoundToggle}
-          aria-label={soundOn ? "Mute ambient rain" : "Play ambient rain"}
-          title={soundOn ? "Ambient rain: on" : "Ambient rain: off"}
-          className="mac-menu-btn grid h-6 place-items-center px-2"
-        >
-          <SpeakerGlyph muted={!soundOn} />
-        </button>
         {now && (
           <time dateTime={now.toISOString()} className="px-2 font-medium tabular-nums">
             <span className="hidden sm:inline">
